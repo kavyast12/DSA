@@ -39,7 +39,7 @@ class Solution {
             count=0;
         }
         }
-        noofb+=count/k;
+        
         if(noofb>=m){
             return true;
         }
