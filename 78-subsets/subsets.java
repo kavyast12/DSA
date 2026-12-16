@@ -1,15 +1,20 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> ans=new ArrayList<>();
-        ans.add(new ArrayList<>());
-        for(int num:nums){
-            int size=ans.size();
-            for(int i=0;i<size;i++){
-                List<Integer> subset=new ArrayList<>(ans.get(i));
-                subset.add(num);
-                ans.add(subset);
-            }
+        Arrays.sort(nums);
+     List<List<Integer>> ans=new ArrayList<>();
+     List<Integer> ds=new ArrayList<>();
+     func(0,nums,ds,ans);
+     return ans;
+   }
+   public static void func(int ind,int[] nums,List<Integer> ds,List<List<Integer>> ans){
+    ans.add(new ArrayList<>(ds));
+    for(int i=ind;i<nums.length;i++){
+        if(i!=ind &&nums[i-1]==nums[i]){
+            continue;
         }
-        return ans;
+        ds.add(nums[i]);
+        func(i+1,nums,ds,ans);
+        ds.remove(ds.size()-1);
+    }
    }
 }
